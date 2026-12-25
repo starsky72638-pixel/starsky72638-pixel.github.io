@@ -1,0 +1,39 @@
+#experiments.wrap {padding-top:32px}
+.plate-app {border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--paper);box-shadow:5px 6px #142b45;margin:22px 0}
+.plate-head,.plate-controls,.plate-view,#picture {display:flex;align-items:center;justify-content:center}
+.plate-head {justify-content:space-between;background:#1e3c78;padding:15px 24px;color:white;gap:10px}
+.plate-head strong {font-size:21px;letter-spacing:.12em}
+.plate-head span {font-size:14px;color:#cae6ff}
+.plate-grid {display:grid;grid-template-columns:minmax(0,1fr) 214px}
+.plate-controls,.plate-view {flex-direction:column;gap:8px;padding:18px}
+.plate-controls {justify-content:flex-start;border-left:1px solid var(--line);background:#7196bd12}
+.plate-controls button,#sample-list button {border-radius:7px;border:1px solid var(--line);background:var(--paper);padding:7px 12px;font-weight:600}
+.plate-controls button {width:100%}
+.plate-app button:enabled:hover {transform:translateY(-2px);border-color:#4796d6}
+.plate-controls button[aria-current],#sample-list button:hover {background:#def3ff;color:#163361}
+.plate-controls button:disabled,.plate-app button:disabled {cursor:default;opacity:.48}
+#advance {background:#1e3c78;color:white;margin-top:8px}
+.plate-view {min-width:0}
+#picture {width:100%;min-height:290px;flex:1;background:radial-gradient(#87a7c733 1px,transparent 1px) center/16px 16px;border-radius:12px}
+#sample-list,#feedback {text-align:center}
+#sample-list button {margin:6px;box-shadow:2px 3px #142b45}
+#stage-image {max-width:100%;max-height:440px;object-fit:contain}
+#stage-title {font-size:19px}
+#prediction {font-size:29px;letter-spacing:.08em;font-weight:800;padding:2px 20px;background:#cff6db;color:#175641;border-radius:8px}
+#feedback,.lab-note {font-size:14px}
+#feedback {min-height:24px}
+@media(max-width:780px){
+ .plate-grid{grid-template-columns:1fr}
+ .plate-controls{display:grid;grid-template-columns:repeat(3,1fr);padding:10px;border:0}
+ .plate-controls button{font-size:13px;padding:7px 1px;height:100%}
+ #advance{margin:0}
+ #picture{min-height:180px}
+ .plate-head span{display:none}
+ #stage-image{max-height:290px}
+ .plate-view{padding:12px}
+ #prediction{font-size:23px}
+}
+
+
+#stage-image {width:auto;height:auto;min-width:0}
+#prediction[hidden],#stage-image[hidden],#sample-list[hidden]{display:none}

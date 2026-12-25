@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>趣味实验 · 刘嘉豪</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="experiments.css">
+</head>
+<body data-page="experiments">
+<header></header>
+<main class="wrap" id="experiments">
+<h1>趣味实验</h1>
+<div class="plate-app">
+  <div class="plate-head"><strong>车牌识别系统</strong><span>OpenCV · WebAssembly</span></div>
+  <div class="plate-grid">
+    <div class="plate-view">
+      <strong id="stage-title">选择一张图片开始识别</strong>
+      <div id="picture">
+        <div id="sample-list">
+          <p>试试两张实测样本，或选择自己的图片</p>
+          <button data-example="01">01　正常光照</button>
+          <button data-example="02">02　模糊车牌</button>
+        </div>
+        <canvas id="stage-image" role="img" aria-label="识别过程" hidden></canvas>
+      </div>
+      <output id="prediction" hidden></output>
+      <span id="feedback" role="status" aria-live="polite"></span>
+    </div>
+    <div class="plate-controls" aria-label="识别步骤">
+      <input type="file" id="photo" accept="image/jpeg,image/png,image/bmp,image/webp" hidden>
+      <button id="choose">选择图片</button>
+      <button data-step="1">原图和检测框</button>
+      <button data-step="2">畸变矫正</button>
+      <button data-step="3">裁剪白边</button>
+      <button data-step="4">二值化照片</button>
+      <button data-step="5">字符分割</button>
+      <button data-step="6">显示识别结果</button>
+      <button id="advance">下一步 →</button>
+      <button id="leave">退出实验</button>
+    </div>
+  </div>
+</div>
+<p class="lab-note">识别在当前浏览器内完成，所选照片不会上传。支持 JPG、PNG、BMP、WebP，单张不超过 6 MB、1200 万像素。首次运行需加载识别引擎。</p>
+<a href="posts.html?view=all&amp;id=lab-vision">阅读实验原理与误差分析 →</a>
+</main>
+<footer>© 刘嘉豪　·　<a href="index.html">返回首页</a></footer>
+<script src="navigation.js"></script><script src="personal.js"></script>
+<script src="content.js"></script><script src="scene.js"></script><script src="app.js"></script>
+<script src="experiments.js"></script>
+</body></html>
